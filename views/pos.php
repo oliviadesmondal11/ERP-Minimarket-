@@ -10,12 +10,12 @@
                 <div class="flex items-center space-x-2 text-xs text-slate-500 font-semibold">
                     <span>Point of Sale</span>
                     <span>/</span>
-                    <span class="text-emerald-700 font-bold">STORE-PKU (Pekanbaru)</span>
+                    <span class="text-emerald-700 font-bold"><?= htmlspecialchars($session['id'] ? ((int)$session['location_id'] === 3 ? 'STORE-DUM (Minimarket Dumai)' : 'STORE-PKU (Minimarket Pekanbaru)') : 'Pilih lokasi saat membuka sesi') ?></span>
                 </div>
                 <h1 class="text-xl font-black text-slate-900 tracking-tight flex items-center space-x-2">
-                    <span>Register POS01 — Sesi Kasir Aktif</span>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                        OPEN
+                    <span>Register POS01 — <?= $session['status'] === 'opened' ? 'Sesi Kasir Aktif' : ($session['status'] === 'pending_approval' ? 'Menunggu Persetujuan Finance' : 'Sesi Kasir Tutup') ?></span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full <?= $session['status'] === 'opened' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700' ?>">
+                        <?= strtoupper($session['status']) ?>
                     </span>
                 </h1>
             </div>
@@ -24,11 +24,11 @@
         <div class="flex items-center space-x-3 text-xs">
             <div class="text-right">
                 <span class="block text-slate-400">Modal Awal Sesi:</span>
-                <span class="font-mono font-bold text-slate-800 text-sm">Rp 200.000</span>
+                <span class="font-mono font-bold text-slate-800 text-sm"><?= $session['id'] ? App\Helpers::formatRupiah($session['opening_cash']) : '—' ?></span>
             </div>
-            <a href="?page=pos_close" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-lg font-bold transition shadow-sm">
-                🔒 Tutup Sesi & Hitung Kas (S-16) →
-            </a>
+            <?php if ($session['status'] === 'opened'): ?>
+                <a href="?page=pos_close" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-lg font-bold transition shadow-sm">🔒 Tutup Sesi & Hitung Kas &rarr;</a>
+            <?php endif; ?>
         </div>
     </div>
 
@@ -39,6 +39,23 @@
     <?php if (!empty($_GET['success'])): ?>
         <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 text-xs font-bold">✅ <?= htmlspecialchars($_GET['success']) ?></div>
     <?php endif; ?>
+    <?php if ($session['status'] === 'pending_approval'): ?>
+        <div class="p-4 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-xs font-bold">Sesi sedang menunggu persetujuan Finance. Register ini terkunci sampai proses persetujuan selesai.</div>
+    <?php elseif ($session['status'] !== 'opened'): ?>
+        <form method="POST" action="?action=open_pos_session" class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-end gap-3">
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Lokasi Register</label>
+                <select name="location_id" class="px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    <option value="2">STORE-PKU</option><option value="3">STORE-DUM</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Modal Awal (Rp)</label>
+                <input type="number" name="opening_cash" min="0" value="200000" required class="px-3 py-2 text-sm border border-slate-300 rounded-lg">
+            </div>
+            <button class="px-4 py-2 bg-emerald-600 text-white rounded-lg text-sm font-bold">Buka Sesi Kasir</button>
+        </form>
+    <?php endif; ?>
 
     <!-- POS Main Screen: Products Grid (Left) + Cart Basket (Right) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -48,12 +65,12 @@
             <!-- Search & Filter Bar -->
             <div class="flex items-center space-x-3">
                 <div class="relative flex-1">
-                    <input type="text" id="posSearch" onkeyup="filterPosProducts()" placeholder="Ketik nama produk atau scan barcode..." 
+                    <input type="text" id="posSearch" onkeyup="filterPosProducts()" placeholder="Ketik nama produk atau cari SKU..." 
                            class="w-full pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
                     <span class="absolute left-3 top-2.5 text-slate-400">🔍</span>
                 </div>
-                <button onclick="setTestT29()" class="px-3 py-2 bg-purple-100 text-purple-800 rounded-xl text-[11px] font-bold hover:bg-purple-200 transition" title="Isi keranjang otomatis dengan skenario T-29 (3 AIR-600 + 2 MIE-GOR-80)">
-                    ⚡ Quick Test T-29
+                <button onclick="setTestT29()" class="px-3 py-2 bg-purple-100 text-purple-800 rounded-xl text-[11px] font-bold hover:bg-purple-200 transition" title="Isi keranjang cepat">
+                    ⚡ Transaksi Cepat
                 </button>
             </div>
 
@@ -70,7 +87,7 @@
                             <div class="flex justify-between items-start mb-1">
                                 <span class="font-mono text-[10px] font-bold text-slate-500"><?= htmlspecialchars($p['sku']) ?></span>
                                 <span class="text-[10px] font-bold px-1.5 py-0.5 rounded <?= $storeAvail > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800' ?>">
-                                    Avail: <?= $storeAvail ?>
+                                    Stok: <?= $storeAvail ?>
                                 </span>
                             </div>
                             <h4 class="font-bold text-slate-900 text-xs leading-snug line-clamp-2"><?= htmlspecialchars($p['name']) ?></h4>
@@ -108,7 +125,7 @@
                     <span class="font-mono font-bold" id="txtNet">Rp 0</span>
                 </div>
                 <div class="flex justify-between text-slate-600">
-                    <span>PPN Efektif 11% (half-up):</span>
+                    <span>PPN Efektif 11%:</span>
                     <span class="font-mono font-bold" id="txtVat">Rp 0</span>
                 </div>
                 <div class="flex justify-between text-base font-black text-slate-900 pt-2 border-t border-slate-200">
@@ -119,10 +136,20 @@
 
             <!-- Checkout Form & Submission -->
             <form method="POST" action="?action=pos_checkout" id="posCheckoutForm" class="space-y-3 pt-2">
+                <input type="hidden" name="session_id" value="<?= (int)$session['id'] ?>">
                 <input type="hidden" name="cart_data" id="cartDataJson">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Metode Pembayaran</label>
+                    <select name="payment_method" id="paymentMethod" onchange="toggleCashTender()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"><option value="cash">Cash</option><option value="card">Card</option><option value="bank">Bank transfer</option></select>
+                </div>
+                <?php if ($session['status'] !== 'opened'): ?>
+                    <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-xs font-bold">
+                        Tidak ada sesi kasir terbuka. Minta sesi dibuka sebelum checkout.
+                    </div>
+                <?php endif; ?>
                 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Uang Diterima dari Pelanggan (Cash Tendered)</label>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Uang Diterima dari Pelanggan (Cash)</label>
                     <input type="number" name="cash_tendered" id="inputCashTendered" onkeyup="calcChange()" placeholder="Contoh: 25000" required 
                            class="w-full px-3 py-2.5 text-sm font-mono font-black border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500">
                 </div>
@@ -131,14 +158,14 @@
                     <span class="font-mono font-black text-slate-900 text-sm" id="txtChange">Rp 0</span>
                 </div>
 
-                <!-- Error Notice for Negative Stock (SR-04) -->
+                <!-- Error Notice for Negative Stock -->
                 <div id="stockErrorNotice" class="hidden p-3 bg-rose-50 border border-rose-300 rounded-xl text-rose-800 text-xs font-bold">
-                    ⚠️ Aturan SR-04: Transaksi ditolak! Kuantitas keranjang melebihi stok Available di STORE-PKU.
+                    ⚠️ Peringatan: Transaksi tidak dapat diproses karena jumlah di keranjang melebihi stok yang tersedia di toko.
                 </div>
 
-                <button type="submit" id="btnPay" disabled 
+                <button type="submit" id="btnPay" disabled <?= $session['status'] !== 'opened' ? 'disabled' : '' ?>
                         class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 text-white rounded-xl font-black text-sm shadow-md transition">
-                    Selesaikan Pembayaran & Cetak Struk (T-29)
+                    Selesaikan Pembayaran & Cetak Struk
                 </button>
             </form>
         </div>
@@ -148,6 +175,13 @@
 </div>
 
 <script>
+function toggleCashTender() {
+    const isCash = document.getElementById('paymentMethod').value === 'cash';
+    const input = document.getElementById('inputCashTendered');
+    input.required = isCash;
+    input.disabled = !isCash;
+    if (!isCash) input.value = '';
+}
 let cart = {};
 
 function addToCart(id, sku, name, price, maxAvail) {
@@ -176,8 +210,6 @@ function clearCart() {
 
 function setTestT29() {
     cart = {};
-    // AIR-600 id: 1 (qty: 3, price: 4000)
-    // MIE-GOR-80 id: 8 (qty: 2, price: 4200)
     cart[1] = { id: 1, sku: 'AIR-600', name: 'Air mineral Nusa 600ml', price: 4000, qty: 3, maxAvail: 40 };
     cart[8] = { id: 8, sku: 'MIE-GOR-80', name: 'Mi instan Hemat Goreng', price: 4200, qty: 2, maxAvail: 60 };
     renderCart();
@@ -229,7 +261,6 @@ function renderCart() {
 
     container.innerHTML = html;
 
-    // PPN 11% (half-up)
     const vat = Math.round(netTotal * 0.11);
     const gross = netTotal + vat;
 
@@ -238,7 +269,6 @@ function renderCart() {
     document.getElementById('txtGross').innerText = 'Rp ' + new Intl.NumberFormat('id-ID').format(gross);
     document.getElementById('cartDataJson').value = JSON.stringify(cart);
 
-    // Rule SR-04 enforcement: Block checkout if stock is exceeded!
     const errBox = document.getElementById('stockErrorNotice');
     const btnPay = document.getElementById('btnPay');
 

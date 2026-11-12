@@ -9,13 +9,13 @@ $tab = $_GET['tab'] ?? 'invoices';
             <div class="flex items-center space-x-2 text-xs text-slate-500 font-semibold mb-1">
                 <span>Finance & Accounting</span>
                 <span>/</span>
-                <span class="text-slate-800">Invoicing & Ledger</span>
+                <span class="text-slate-800">Pembukuan Keuangan</span>
             </div>
-            <h1 class="text-2xl font-black text-slate-900 tracking-tight">💳 Invoicing, Tagihan & Pembukuan Ganda (S-10 s/d S-13)</h1>
+            <h1 class="text-2xl font-black text-slate-900 tracking-tight">💳 Keuangan, Faktur & Buku Besar (Accounting & Invoicing)</h1>
         </div>
         <div class="flex items-center space-x-2 text-xs">
             <span class="px-3 py-1 bg-blue-50 text-blue-800 rounded-lg font-bold border border-blue-200">
-                SR-02: Delivered Invoice • SR-06: Accepted Bill • SR-21: Balance
+                Prinsip Akuntansi Berpasangan (Double-Entry Balanced)
             </span>
         </div>
     </div>
@@ -32,15 +32,15 @@ $tab = $_GET['tab'] ?? 'invoices';
     <div class="border-b border-slate-200 flex space-x-2 text-xs font-bold">
         <a href="?page=accounting&tab=invoices" 
            class="py-3 px-4 border-b-2 transition <?= $tab === 'invoices' ? 'border-[#714B67] text-[#714B67]' : 'border-transparent text-slate-500 hover:text-slate-800' ?>">
-            📄 Faktur Pelanggan (Customer Invoices — S-10)
+            📄 Faktur Pelanggan (Customer Invoices)
         </a>
         <a href="?page=accounting&tab=bills" 
            class="py-3 px-4 border-b-2 transition <?= $tab === 'bills' ? 'border-[#714B67] text-[#714B67]' : 'border-transparent text-slate-500 hover:text-slate-800' ?>">
-            🧾 Tagihan Pemasok (Vendor Bills — S-11)
+            🧾 Tagihan Pemasok (Vendor Bills)
         </a>
         <a href="?page=accounting&tab=ledger" 
            class="py-3 px-4 border-b-2 transition <?= $tab === 'ledger' ? 'border-[#714B67] text-[#714B67]' : 'border-transparent text-slate-500 hover:text-slate-800' ?>">
-            📚 Jurnal Umum & Buku Besar (S-13)
+            📚 Buku Besar & Jurnal Entri
         </a>
     </div>
 
@@ -48,10 +48,10 @@ $tab = $_GET['tab'] ?? 'invoices';
     <?php if ($tab === 'invoices'): ?>
         <div class="space-y-4">
             <div class="flex justify-between items-center">
-                <span class="text-xs text-slate-500 font-semibold">Menampilkan seluruh faktur piutang pelanggan (AR).</span>
+                <span class="text-xs text-slate-500 font-semibold">Daftar faktur penjualan piutang usaha (AR) berbasis barang yang telah terkirim.</span>
                 <button onclick="document.getElementById('modalCreateInv').classList.remove('hidden')" 
                         class="px-4 py-2 bg-[#714B67] hover:bg-[#593B52] text-white rounded-lg text-xs font-bold shadow-sm transition">
-                    + Buat Invoice dari Delivered Qty (T-19)
+                    + Terbitkan Faktur dari Pengiriman
                 </button>
             </div>
 
@@ -84,18 +84,18 @@ $tab = $_GET['tab'] ?? 'invoices';
                                 <td class="py-3 px-4 text-right font-mono font-bold text-rose-700"><?= App\Helpers::formatRupiah($inv['amount_residual']) ?></td>
                                 <td class="py-3 px-4">
                                     <?php if ($inv['amount_residual'] === 0): ?>
-                                        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">PAID</span>
+                                        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">LUNAS (PAID)</span>
                                     <?php elseif ($inv['amount_paid'] > 0): ?>
-                                        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">PARTIALLY PAID</span>
+                                        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">SEBAGIAN (PARTIALLY)</span>
                                     <?php else: ?>
-                                        <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-[10px]">POSTED (UNPAID)</span>
+                                        <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-[10px]">BELUM DIBAYAR</span>
                                     <?php endif; ?>
                                 </td>
                                 <td class="py-3 px-4 text-center">
                                     <?php if ($inv['amount_residual'] > 0): ?>
                                         <button onclick="openPaymentModal(<?= $inv['id'] ?>, '<?= $inv['invoice_number'] ?>', <?= $inv['amount_residual'] ?>, 'inbound')" 
                                                 class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-bold transition">
-                                            Bayar (T-23)
+                                            Catat Pembayaran
                                         </button>
                                     <?php else: ?>
                                         <span class="text-emerald-600 font-bold">Lunas</span>
@@ -113,10 +113,10 @@ $tab = $_GET['tab'] ?? 'invoices';
     <?php if ($tab === 'bills'): ?>
         <div class="space-y-4">
             <div class="flex justify-between items-center">
-                <span class="text-xs text-slate-500 font-semibold">Menampilkan seluruh tagihan hutang pemasok (AP) — 3-Way Matching.</span>
+                <span class="text-xs text-slate-500 font-semibold">Daftar tagihan hutang pemasok (AP) — Verifikasi 3-Way Matching.</span>
                 <button onclick="document.getElementById('modalCreateBill').classList.remove('hidden')" 
                         class="px-4 py-2 bg-[#714B67] hover:bg-[#593B52] text-white rounded-lg text-xs font-bold shadow-sm transition">
-                    + Buat Vendor Bill dari Accepted Qty (T-21)
+                    + Terbitkan Tagihan Vendor
                 </button>
             </div>
 
@@ -149,18 +149,18 @@ $tab = $_GET['tab'] ?? 'invoices';
                                 <td class="py-3 px-4 text-right font-mono font-bold text-rose-700"><?= App\Helpers::formatRupiah($bill['amount_residual']) ?></td>
                                 <td class="py-3 px-4">
                                     <?php if ($bill['amount_residual'] === 0): ?>
-                                        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">PAID</span>
+                                        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">LUNAS (PAID)</span>
                                     <?php elseif ($bill['amount_paid'] > 0): ?>
-                                        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">PARTIALLY PAID</span>
+                                        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">SEBAGIAN (PARTIALLY)</span>
                                     <?php else: ?>
-                                        <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-[10px]">POSTED (UNPAID)</span>
+                                        <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-[10px]">BELUM DIBAYAR</span>
                                     <?php endif; ?>
                                 </td>
                                 <td class="py-3 px-4 text-center">
                                     <?php if ($bill['amount_residual'] > 0): ?>
                                         <button onclick="openPaymentModal(<?= $bill['id'] ?>, '<?= $bill['invoice_number'] ?>', <?= $bill['amount_residual'] ?>, 'outbound')" 
                                                 class="px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded text-xs font-bold transition">
-                                            Bayar Vendor (T-24)
+                                            Bayar Tagihan
                                         </button>
                                     <?php else: ?>
                                         <span class="text-emerald-600 font-bold">Lunas</span>
@@ -178,9 +178,9 @@ $tab = $_GET['tab'] ?? 'invoices';
     <?php if ($tab === 'ledger'): ?>
         <div class="space-y-4">
             <div class="flex justify-between items-center">
-                <span class="text-xs text-slate-500 font-semibold">Buku Jurnal Umum Berpasangan (Debit = Credit terverifikasi presisi).</span>
+                <span class="text-xs text-slate-500 font-semibold">Buku Jurnal Umum Berpasangan (Total Debit = Total Credit terverifikasi presisi).</span>
                 <span class="px-3 py-1 bg-emerald-100 text-emerald-800 font-bold text-xs rounded-lg border border-emerald-200">
-                    Rule SR-21: Setiap Transaksi Balance
+                    Jurnal Otomatis Berimbang (Balanced)
                 </span>
             </div>
 
@@ -190,7 +190,7 @@ $tab = $_GET['tab'] ?? 'invoices';
                         <tr class="bg-slate-50 text-slate-500 uppercase font-semibold border-b border-slate-200">
                             <th class="py-3 px-4">No. Jurnal</th>
                             <th class="py-3 px-4">Tanggal</th>
-                            <th class="py-3 px-4">Referensi / Memo</th>
+                            <th class="py-3 px-4">Referensi / Keterangan</th>
                             <th class="py-3 px-4">Kode Akun</th>
                             <th class="py-3 px-4">Nama Akun Akuntansi</th>
                             <th class="py-3 px-4 text-right">Debit (IDR)</th>
@@ -230,10 +230,10 @@ $tab = $_GET['tab'] ?? 'invoices';
 
 </div>
 
-<!-- Modal Register Payment (T-23, T-24) -->
+<!-- Modal Register Payment -->
 <div id="modalPayment" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl">
-        <h3 class="text-base font-bold text-slate-900 mb-1">Catat Pembayaran (S-12)</h3>
+        <h3 class="text-base font-bold text-slate-900 mb-1">Catat Pembayaran Tagihan</h3>
         <p class="text-xs text-slate-500 mb-4" id="payDocInfo">Dokumen Tagihan</p>
         
         <form method="POST" action="?action=register_payment" class="space-y-3">
@@ -241,16 +241,16 @@ $tab = $_GET['tab'] ?? 'invoices';
             <input type="hidden" name="payment_type" id="payType">
             
             <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Metode Jurnal Pembayaran</label>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Metode Akun Kas / Bank</label>
                 <select name="journal_code" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg font-bold">
-                    <option value="1010">1010 Bank (Mandiri / BCA)</option>
-                    <option value="1020">1020 POS Cash Drawer</option>
+                    <option value="1010">1010 Bank (BCA / Mandiri)</option>
+                    <option value="1020">1020 Kas Laci Toko (POS Cash Drawer)</option>
                 </select>
             </div>
             <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Bayar (IDR)</label>
                 <input type="number" name="amount" id="payAmountInput" min="1" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg font-mono font-bold text-emerald-800">
-                <span class="text-[10px] text-slate-400">SR-15: Pembayaran tidak boleh melebihi sisa tagihan.</span>
+                <span class="text-[10px] text-slate-400">Pembayaran tidak boleh melebihi sisa saldo tagihan.</span>
             </div>
             <div class="pt-4 flex justify-end space-x-2">
                 <button type="button" onclick="document.getElementById('modalPayment').classList.add('hidden')" 
@@ -263,17 +263,17 @@ $tab = $_GET['tab'] ?? 'invoices';
     </div>
 </div>
 
-<!-- Modal Buat Invoice (T-19, T-20) -->
+<!-- Modal Buat Invoice -->
 <div id="modalCreateInv" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
-        <h3 class="text-base font-bold text-slate-900 mb-1">Buat Customer Invoice dari Delivery</h3>
-        <p class="text-xs text-slate-500 mb-4">Aturan SR-02: Hanya barang yang sudah terkirim (Delivered Qty) yang boleh ditagih.</p>
+        <h3 class="text-base font-bold text-slate-900 mb-1">Terbitkan Faktur dari Pengiriman (Surat Jalan)</h3>
+        <p class="text-xs text-slate-500 mb-4">Ketentuan: Hanya barang yang sudah terkirim fisik (Delivered) yang boleh ditagihkan.</p>
         <form method="POST" action="?action=create_customer_invoice" class="space-y-3">
             <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Sales Order yang Sudah Dikirim</label>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Pesanan Penjualan yang Sudah Terkirim</label>
                 <select name="so_id" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg font-bold">
                     <?php foreach ($salesOrders as $so): ?>
-                        <option value="<?= $so['id'] ?>"><?= htmlspecialchars($so['order_number']) ?> - <?= htmlspecialchars($so['customer_name']) ?> (Delivered: <?= (int)$so['delivered_qty'] ?> pcs)</option>
+                        <option value="<?= $so['id'] ?>"><?= htmlspecialchars($so['order_number']) ?> - <?= htmlspecialchars($so['customer_name']) ?> (Terkirim: <?= (int)$so['delivered_qty'] ?> pcs)</option>
                     <?php endforeach; ?>
                 </select>
             </div>
@@ -281,24 +281,24 @@ $tab = $_GET['tab'] ?? 'invoices';
                 <button type="button" onclick="document.getElementById('modalCreateInv').classList.add('hidden')" 
                         class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold">Batal</button>
                 <button type="submit" class="px-5 py-2 bg-[#714B67] hover:bg-[#593B52] text-white rounded-lg text-xs font-bold shadow-md">
-                    Terbitkan Invoice (T-19)
+                    Terbitkan Faktur Penjualan
                 </button>
             </div>
         </form>
     </div>
 </div>
 
-<!-- Modal Buat Vendor Bill (T-21, T-22) -->
+<!-- Modal Buat Vendor Bill -->
 <div id="modalCreateBill" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
-        <h3 class="text-base font-bold text-slate-900 mb-1">Buat Vendor Bill (3-Way Matching)</h3>
-        <p class="text-xs text-slate-500 mb-4">Aturan SR-06: Tagihan vendor hanya atas kuantitas yang lolos inspeksi (Accepted Qty).</p>
+        <h3 class="text-base font-bold text-slate-900 mb-1">Terbitkan Tagihan Vendor (3-Way Matching)</h3>
+        <p class="text-xs text-slate-500 mb-4">Ketentuan: Tagihan vendor hanya atas barang yang lolos inspeksi kualitas (Accepted Qty).</p>
         <form method="POST" action="?action=create_vendor_bill" class="space-y-3">
             <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Purchase Order yang Sudah Diterima</label>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Pesanan Pembelian yang Sudah Diterima</label>
                 <select name="po_id" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg font-bold">
                     <?php foreach ($purchaseOrders as $po): ?>
-                        <option value="<?= $po['id'] ?>"><?= htmlspecialchars($po['po_number']) ?> - <?= htmlspecialchars($po['vendor_name']) ?> (Accepted: <?= (int)$po['accepted_qty'] ?> pcs)</option>
+                        <option value="<?= $po['id'] ?>"><?= htmlspecialchars($po['po_number']) ?> - <?= htmlspecialchars($po['vendor_name']) ?> (Lolos QC: <?= (int)$po['accepted_qty'] ?> pcs)</option>
                     <?php endforeach; ?>
                 </select>
             </div>
@@ -306,7 +306,7 @@ $tab = $_GET['tab'] ?? 'invoices';
                 <button type="button" onclick="document.getElementById('modalCreateBill').classList.add('hidden')" 
                         class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold">Batal</button>
                 <button type="submit" class="px-5 py-2 bg-[#714B67] hover:bg-[#593B52] text-white rounded-lg text-xs font-bold shadow-md">
-                    Terbitkan Vendor Bill (T-21)
+                    Terbitkan Tagihan Vendor
                 </button>
             </div>
         </form>

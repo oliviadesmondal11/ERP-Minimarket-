@@ -6,13 +6,13 @@
             <div class="flex items-center space-x-2 text-xs text-slate-500 font-semibold mb-1">
                 <span>Inventory</span>
                 <span>/</span>
-                <span class="text-slate-800">Delivery Orders</span>
+                <span class="text-slate-800">Operasional Logistik</span>
             </div>
-            <h1 class="text-2xl font-black text-slate-900 tracking-tight">🚚 Pengiriman & Surat Jalan (S-06)</h1>
+            <h1 class="text-2xl font-black text-slate-900 tracking-tight">🚚 Surat Jalan & Pengiriman Barang (Delivery Orders)</h1>
         </div>
         <div class="flex items-center space-x-3 text-xs">
             <span class="px-3 py-1 bg-purple-50 text-purple-800 rounded-lg font-bold border border-purple-200">
-                Rule SR-02 & SR-09: Partial Fulfillment & Backorder
+                Pengiriman Parsial & Backorder Terintegrasi
             </span>
         </div>
     </div>
@@ -28,7 +28,7 @@
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="p-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
             <h2 class="text-sm font-bold text-slate-800">Daftar Dokumen Pengiriman Barang (Surat Jalan)</h2>
-            <span class="text-xs text-slate-500">T-11: Kirim 12 dari 20 AIR-600 • T-12: Validasi Batas Stok</span>
+            <span class="text-xs text-slate-500 font-medium">Pengeluaran Fisik Gudang & Penyesuaian HPP Otomatis</span>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
@@ -39,10 +39,10 @@
                         <th class="py-3 px-4">Tujuan / Pelanggan</th>
                         <th class="py-3 px-4">Gudang Asal</th>
                         <th class="py-3 px-4">SKU Barang</th>
-                        <th class="py-3 px-4 text-right">Demand</th>
-                        <th class="py-3 px-4 text-right">Reserved</th>
-                        <th class="py-3 px-4 text-right">Done Qty</th>
-                        <th class="py-3 px-4 text-right">Backorder</th>
+                        <th class="py-3 px-4 text-right">Permintaan (Demand)</th>
+                        <th class="py-3 px-4 text-right">Dicadangkan (Reserved)</th>
+                        <th class="py-3 px-4 text-right">Terkirim (Done)</th>
+                        <th class="py-3 px-4 text-right">Sisa (Backorder)</th>
                         <th class="py-3 px-4">Status</th>
                         <th class="py-3 px-4 text-center">Proses Validasi</th>
                     </tr>
@@ -63,11 +63,11 @@
                             <td class="py-3 px-4 text-right font-mono text-slate-500 font-bold"><?= max(0, (int)$d['ordered_qty'] - (int)$d['delivered_qty']) ?></td>
                             <td class="py-3 px-4">
                                 <?php if ($d['delivered_qty'] >= $d['ordered_qty']): ?>
-                                    <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">DONE</span>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">SELESAI (DONE)</span>
                                 <?php elseif ($d['delivered_qty'] > 0): ?>
-                                    <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-[10px]">PARTIAL DONE</span>
+                                    <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-[10px]">SEBAGIAN (PARTIAL)</span>
                                 <?php else: ?>
-                                    <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">WAITING / READY</span>
+                                    <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">SIAP KIRIM (READY)</span>
                                 <?php endif; ?>
                             </td>
                             <td class="py-3 px-4 text-center">
@@ -76,14 +76,14 @@
                                         <input type="hidden" name="so_id" value="<?= $d['so_id'] ?>">
                                         <input type="hidden" name="product_id" value="<?= $d['product_id'] ?>">
                                         <input type="number" name="done_qty" value="<?= min(12, $d['ordered_qty'] - $d['delivered_qty']) ?>" 
-                                               min="1" max="<?= $d['ordered_qty'] - $d['delivered_qty'] ?>" 
-                                               class="w-16 px-1.5 py-1 text-xs border border-slate-300 rounded font-bold text-center">
+                                                min="1" max="<?= $d['ordered_qty'] - $d['delivered_qty'] ?>" 
+                                                class="w-16 px-1.5 py-1 text-xs border border-slate-300 rounded font-bold text-center">
                                         <button type="submit" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-bold transition">
                                             Validasi Kirim
                                         </button>
                                     </form>
                                 <?php else: ?>
-                                    <a href="?page=accounting&tab=invoices" class="text-xs text-indigo-600 font-bold hover:underline">Siap Ditagih (SR-02) →</a>
+                                    <a href="?page=accounting&tab=invoices" class="text-xs text-indigo-600 font-bold hover:underline">Siap Ditagihkan &rarr;</a>
                                 <?php endif; ?>
                             </td>
                         </tr>

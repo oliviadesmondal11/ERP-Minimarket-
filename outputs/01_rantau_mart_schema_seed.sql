@@ -9,6 +9,14 @@
 
 BEGIN;
 
+DROP TABLE IF EXISTS erp_receipt_lines CASCADE;
+DROP TABLE IF EXISTS erp_receipts CASCADE;
+DROP TABLE IF EXISTS return_lines CASCADE;
+DROP TABLE IF EXISTS return_documents CASCADE;
+DROP TABLE IF EXISTS sales_order_sources CASCADE;
+DROP TABLE IF EXISTS sales_quotation_lines CASCADE;
+DROP TABLE IF EXISTS sales_quotations CASCADE;
+DROP TABLE IF EXISTS vendor_pricelist CASCADE;
 DROP TABLE IF EXISTS audit_logs CASCADE;
 DROP TABLE IF EXISTS pos_order_lines CASCADE;
 DROP TABLE IF EXISTS pos_orders CASCADE;
@@ -136,7 +144,8 @@ CREATE TABLE products (
     cost_price BIGINT NOT NULL,
     default_vendor_id INT REFERENCES partners(id),
     category_id INT REFERENCES product_categories(id),
-    barcode VARCHAR(50) UNIQUE
+    barcode VARCHAR(50) UNIQUE,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE
 );
 
 INSERT INTO products (id, sku, name, size, flavor, unit, sales_price, cost_price, default_vendor_id, category_id, barcode) VALUES

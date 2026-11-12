@@ -6,14 +6,14 @@
             <div class="flex items-center space-x-2 text-xs text-slate-500 font-semibold mb-1">
                 <span>Inventory</span>
                 <span>/</span>
-                <span class="text-slate-800">Stock & Transfer</span>
+                <span class="text-slate-800">Manajemen Gudang & Toko</span>
             </div>
-            <h1 class="text-2xl font-black text-slate-900 tracking-tight">🏬 Matriks Stok Persediaan & Transfer Internal (S-07)</h1>
+            <h1 class="text-2xl font-black text-slate-900 tracking-tight">🏬 Manajemen Persediaan & Mutasi Stok Antar Lokasi</h1>
         </div>
         <div class="flex items-center space-x-3">
             <button onclick="document.getElementById('modalTransfer').classList.remove('hidden')" 
                     class="px-4 py-2 bg-[#714B67] hover:bg-[#593B52] text-white rounded-lg text-xs font-bold shadow-sm transition flex items-center space-x-1.5">
-                <span>🔄 Transfer Antar Lokasi (T-13)</span>
+                <span>🔄 Mutasi Stok Antar Lokasi</span>
             </button>
         </div>
     </div>
@@ -29,8 +29,8 @@
     <!-- Stock Matrix Table -->
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="p-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
-            <h2 class="text-sm font-bold text-slate-800">Sebaran Persediaan Fisik, Reservasi & Stok Tersedia</h2>
-            <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">Rumus: Available = On Hand − Reserved</span>
+            <h2 class="text-sm font-bold text-slate-800">Sebaran Persediaan Fisik, Cadangan Pesanan & Stok Siap Jual</h2>
+            <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">Formula: Stok Tersedia = Stok Fisik (On Hand) − Cadangan (Reserved)</span>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
@@ -40,10 +40,10 @@
                         <th class="py-3 px-3">Nama Lokasi</th>
                         <th class="py-3 px-3">SKU</th>
                         <th class="py-3 px-3">Nama Produk</th>
-                        <th class="py-3 px-3 text-right">Standard Cost</th>
-                        <th class="py-3 px-3 text-right">On Hand (Fisik)</th>
-                        <th class="py-3 px-3 text-right">Reserved (Cadangan)</th>
-                        <th class="py-3 px-3 text-right">Available (Tersedia)</th>
+                        <th class="py-3 px-3 text-right">Harga Pokok</th>
+                        <th class="py-3 px-3 text-right">Fisik (On Hand)</th>
+                        <th class="py-3 px-3 text-right">Cadangan (Reserved)</th>
+                        <th class="py-3 px-3 text-right">Tersedia (Available)</th>
                         <th class="py-3 px-3 text-right">Total Valuasi</th>
                     </tr>
                 </thead>
@@ -79,7 +79,7 @@
                                 <?= htmlspecialchars($s['product_name']) ?>
                                 <?php if ($isAirControl): ?>
                                     <span class="ml-1.5 text-[10px] bg-amber-200 text-amber-900 px-1.5 py-0.5 rounded font-black">
-                                        TARGET BASELINE (72 AVAIL)
+                                        AIR-600 (72 TERSEDIA)
                                     </span>
                                 <?php endif; ?>
                             </td>
@@ -106,11 +106,11 @@
 
 </div>
 
-<!-- Modal Form Internal Transfer (T-13, T-14) -->
+<!-- Modal Form Internal Transfer -->
 <div id="modalTransfer" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
-        <h3 class="text-base font-bold text-slate-900 mb-2">Transfer Internal Antar-Lokasi (S-07)</h3>
-        <p class="text-xs text-slate-500 mb-4">Pengujian T-13: Transfer 15 AIR-600 dari WH-PKU ke STORE-PKU • T-14: Validasi batas stok.</p>
+        <h3 class="text-base font-bold text-slate-900 mb-2">Mutasi / Transfer Stok Antar Gudang & Toko</h3>
+        <p class="text-xs text-slate-500 mb-4">Pindahkan kuantitas barang antar fasilitas secara aman tanpa mengubah nilai valuasi total perusahaan.</p>
         
         <form method="POST" action="?action=internal_transfer" class="space-y-3">
             <div class="grid grid-cols-2 gap-3">
@@ -144,7 +144,7 @@
             <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Transfer (pcs)</label>
                 <input type="number" name="qty" value="15" min="1" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg font-bold font-mono">
-                <span class="text-[10px] text-slate-400">SR-17: Transfer hanya memindahkan stok antar lokasi tanpa mengubah nilai total perusahaan.</span>
+                <span class="text-[10px] text-slate-400">Mutasi fisik persediaan tidak menimbulkan pengakuan beban atau pendapatan baru.</span>
             </div>
             <div class="pt-4 flex justify-end space-x-2">
                 <button type="button" onclick="document.getElementById('modalTransfer').classList.add('hidden')" 

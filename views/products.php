@@ -8,11 +8,11 @@
                 <span>/</span>
                 <span class="text-slate-800">Master Data Produk</span>
             </div>
-            <h1 class="text-2xl font-black text-slate-900 tracking-tight">🏷️ Katalog 15 SKU Varian Produk (S-03)</h1>
+            <h1 class="text-2xl font-black text-slate-900 tracking-tight">🏷️ Katalog Master Produk & Varian SKU Minimarket</h1>
         </div>
         <div class="flex items-center space-x-3 text-xs">
             <span class="px-3 py-1 bg-emerald-50 text-emerald-800 rounded-lg font-bold border border-emerald-200">
-                Rule SR-20: Unique SKU per Varian
+                15 SKU Aktif · Multi-Kategori Retail
             </span>
         </div>
     </div>
@@ -23,19 +23,19 @@
             <table class="w-full text-left text-xs">
                 <thead>
                     <tr class="bg-slate-50 text-slate-500 uppercase tracking-wider font-semibold border-b border-slate-200">
-                        <th class="py-3 px-3">Variant SKU</th>
+                        <th class="py-3 px-3">Kode SKU</th>
                         <th class="py-3 px-3">Nama Produk</th>
                         <th class="py-3 px-3">Ukuran</th>
                         <th class="py-3 px-3">Rasa / Varian</th>
-                        <th class="py-3 px-3">Unit</th>
-                        <th class="py-3 px-3 text-right">Standard Cost</th>
-                        <th class="py-3 px-3 text-right">Sales Price</th>
-                        <th class="py-3 px-3">Default Vendor</th>
-                        <th class="py-3 px-3 text-right">WH-PKU</th>
-                        <th class="py-3 px-3 text-right">STORE-PKU</th>
-                        <th class="py-3 px-3 text-right">STORE-DUM</th>
-                        <th class="py-3 px-3 text-right">Total On Hand</th>
-                        <th class="py-3 px-3 text-right">Standard Value</th>
+                        <th class="py-3 px-3">Satuan</th>
+                        <th class="py-3 px-3 text-right">Harga Pokok (Cost)</th>
+                        <th class="py-3 px-3 text-right">Harga Jual (Price)</th>
+                        <th class="py-3 px-3">Pemasok Utama</th>
+                        <th class="py-3 px-3 text-right">Gudang PKU</th>
+                        <th class="py-3 px-3 text-right">Toko PKU</th>
+                        <th class="py-3 px-3 text-right">Toko Dumai</th>
+                        <th class="py-3 px-3 text-right">Total Stok Fisik</th>
+                        <th class="py-3 px-3 text-right">Valuasi Total</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">

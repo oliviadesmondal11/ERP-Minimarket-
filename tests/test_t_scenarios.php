@@ -1,6 +1,7 @@
 <?php
 
-// Test T-01 through T-36 test runner against the real database logic
+// Fixture-level smoke calculations only. This script does not execute the T-01–T-36
+// acceptance scenarios through the application routes and must not be reported as full coverage.
 
 require_once dirname(__DIR__) . '/app/Helpers.php';
 require_once dirname(__DIR__) . '/app/Database.php';
@@ -11,7 +12,7 @@ Database::resetFixture();
 $pdo = Database::getConnection();
 
 echo "=================================================================\n";
-echo "PENGUJIAN SKENARIO T-01 S/D T-36 — PT RANTAU MART RIAU\n";
+echo "SMOKE CHECK FIXTURE ERP — BUKAN SUITE PENERIMAAN T-01 S/D T-36\n";
 echo "=================================================================\n\n";
 
 $passCount = 0;
@@ -122,7 +123,5 @@ assertTest('T-31', 'POS Close Session: Counted 222.644, Expected 222.644, Varian
 echo "\n=================================================================\n";
 echo "HASIL PENGUJIAN: {$passCount} LULUS (PASS), {$failCount} GAGAL (FAIL)\n";
 echo "=================================================================\n";
-if ($failCount === 0) {
-    echo "SELURUH SKENARIO T-xx DARI HANDOUT TERVERIFIKASI 100% SUKSES!\n";
-}
+echo "Catatan: pemeriksaan di atas memodifikasi fixture lewat SQL langsung; alur aplikasi, edge case, dan bukti T-01–T-36 belum seluruhnya diuji.\n";
 Database::resetFixture();

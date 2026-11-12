@@ -8,7 +8,7 @@
                 <span>/</span>
                 <span class="text-slate-800">CRM Pipeline</span>
             </div>
-            <h1 class="text-2xl font-black text-slate-900 tracking-tight">📈 CRM Pipeline & Opportunities (S-04)</h1>
+            <h1 class="text-2xl font-black text-slate-900 tracking-tight">📈 Pipeline Prospek & Peluang Penjualan (CRM)</h1>
         </div>
         <div class="flex items-center space-x-3">
             <button onclick="document.getElementById('modalNewLead').classList.remove('hidden')" 
@@ -66,16 +66,16 @@
                     <span>2. Qualified</span>
                 </span>
                 <span class="text-xs bg-white text-slate-600 px-2 py-0.5 rounded-full font-bold">
-                    <?= count(array_filter($leads, fn($l) => $l['stage'] === 'opportunity')) ?>
+                    <?= count(array_filter($leads, fn($l) => in_array($l['stage'], ['opportunity', 'quotation'], true))) ?>
                 </span>
             </div>
 
             <div class="space-y-3">
-                <?php foreach (array_filter($leads, fn($l) => $l['stage'] === 'opportunity') as $l): ?>
+                <?php foreach (array_filter($leads, fn($l) => in_array($l['stage'], ['opportunity', 'quotation'], true)) as $l): ?>
                     <div class="bg-white rounded-lg p-4 shadow-sm border border-slate-200 hover:shadow transition">
                         <div class="flex justify-between items-start">
                             <span class="text-xs font-mono font-bold text-indigo-700"><?= htmlspecialchars($l['lead_number']) ?></span>
-                            <span class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-bold">Opportunity</span>
+                            <span class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-bold"><?= $l['stage'] === 'quotation' ? 'Quotation dibuat' : 'Opportunity' ?></span>
                         </div>
                         <h4 class="font-bold text-slate-900 text-sm mt-1"><?= htmlspecialchars($l['name']) ?></h4>
                         <div class="text-xs text-slate-500 mt-1">
@@ -85,9 +85,9 @@
                             Est: <?= App\Helpers::formatRupiah($l['expected_revenue']) ?>
                         </div>
                         <div class="mt-3 pt-3 border-t border-slate-100 flex items-center space-x-2">
-                            <a href="?page=sales&new_so=1&customer=<?= $l['partner_id'] ?>" 
+                            <a href="<?= $l['stage'] === 'quotation' ? '?page=sales' : '?page=sales&new_quote=1&customer=' . (int)$l['partner_id'] . '&lead_id=' . (int)$l['id'] ?>" 
                                class="flex-1 text-center py-1.5 bg-[#714B67] hover:bg-[#593B52] text-white rounded text-xs font-bold transition">
-                                Buat Quotation
+                                <?= $l['stage'] === 'quotation' ? 'Lihat Quotation' : 'Buat Quotation' ?>
                             </a>
                         </div>
                     </div>

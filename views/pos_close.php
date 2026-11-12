@@ -6,13 +6,13 @@
             <div class="flex items-center space-x-2 text-xs text-slate-500 font-semibold mb-1">
                 <span>Point of Sale</span>
                 <span>/</span>
-                <span class="text-slate-800">Close Session</span>
+                <span class="text-slate-800">Penutupan Kasir</span>
             </div>
-            <h1 class="text-2xl font-black text-slate-900 tracking-tight">🔒 Penutupan Sesi & Penghitungan Kas Fisik (S-16)</h1>
+            <h1 class="text-2xl font-black text-slate-900 tracking-tight">🔒 Penutupan Sesi Kasir & Rekonsiliasi Kas (Close Session)</h1>
         </div>
         <div class="flex items-center space-x-3 text-xs">
             <span class="px-3 py-1 bg-amber-50 text-amber-800 rounded-lg font-bold border border-amber-200">
-                Rule SR-11 & SR-12: Rekonsiliasi Kas Counted vs Expected
+                Rekonsiliasi Fisik Kas & Settlement Penjualan Toko
             </span>
         </div>
     </div>
@@ -53,12 +53,12 @@
                 <span class="font-mono font-bold text-rose-700 text-sm">- <?= App\Helpers::formatRupiah($session['cash_refunds'] ?? 0) ?></span>
             </div>
             <div class="flex justify-between py-3 bg-slate-50 px-3 rounded-xl font-bold text-sm">
-                <span class="text-slate-800">Uang Kas Sistem yang Diharapkan (Expected Cash):</span>
+                <span class="text-slate-800">Kas yang Diharapkan Menurut Sistem (Expected Cash):</span>
                 <span class="font-mono text-indigo-700" id="txtExpected"><?= App\Helpers::formatRupiah($session['expected_cash']) ?></span>
             </div>
         </div>
 
-        <!-- Cash Count Input Form (T-31, T-32) -->
+        <!-- Cash Count Input Form -->
         <?php if ($session['status'] === 'opened'): ?>
             <form method="POST" action="?action=close_pos_session" class="space-y-4 pt-2">
                 <input type="hidden" name="session_id" value="<?= $session['id'] ?>">
@@ -71,33 +71,45 @@
                     <input type="number" name="counted_cash" id="inputCounted" onkeyup="checkVariance()" 
                            value="<?= $session['expected_cash'] ?>" required 
                            class="w-full px-4 py-2.5 text-base font-mono font-black border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-500">
-                    <span class="text-[10px] text-slate-400">Pengujian T-31: Masukkan Rp222.644 (Variance 0) • T-32: Rp217.644 (Selisih -Rp5.000).</span>
+                    <span class="text-[10px] text-slate-400">Masukkan total fisik uang kas riil hasil penghitungan di laci kasir.</span>
                 </div>
 
                 <!-- Variance Display -->
                 <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-xs">
-                    <span class="font-bold text-slate-600">Selisih Kas (Variance = Counted − Expected):</span>
+                    <span class="font-bold text-slate-600">Selisih Kas (Variance = Fisik − Sistem):</span>
                     <span class="font-mono font-black text-sm" id="txtVariance">Rp 0</span>
                 </div>
 
                 <div class="pt-2 flex space-x-3">
                     <button type="button" onclick="setCounted(<?= $session['expected_cash'] ?>)" 
                             class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold">
-                        Set Sesuai Expected (T-31)
+                        Set Sesuai Sistem (Rp <?= number_format($session['expected_cash'],0,',','.') ?>)
                     </button>
                     <button type="button" onclick="setCounted(<?= $session['expected_cash'] - 5000 ?>)" 
                             class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg text-xs font-bold border border-rose-200">
-                        Set Selisih -Rp5.000 (T-32)
+                        Simulasi Selisih -Rp5.000
                     </button>
                 </div>
 
                 <button type="submit" class="w-full py-3.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-black text-sm shadow-md transition">
-                    Tutup Sesi & Posting Jurnal Settlement (T-31)
+                    Tutup Sesi Kasir & Posting Settlement
                 </button>
             </form>
+        <?php elseif ($session['status'] === 'pending_approval'): ?>
+            <div class="p-4 bg-amber-50 border border-amber-200 rounded-xl text-center text-xs font-bold text-amber-900">
+                Penutupan menunggu persetujuan Finance. Selisih: <?= App\Helpers::formatRupiah(abs((int)$session['cash_variance'])) ?>.
+            </div>
+            <?php if (in_array($_SESSION['user']['role_code'] ?? '', ['finance', 'owner'], true)): ?>
+                <form method="POST" action="?action=approve_pos_close" class="pt-2">
+                    <input type="hidden" name="session_id" value="<?= $session['id'] ?>">
+                    <button type="submit" class="w-full py-3 bg-[#714B67] hover:bg-[#593B52] text-white rounded-xl font-black text-sm">
+                        Setujui Selisih & Posting Settlement
+                    </button>
+                </form>
+            <?php endif; ?>
         <?php else: ?>
             <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-center text-xs font-bold text-emerald-800">
-                ✅ Sesi kasir telah ditutup dan jurnal settlement penjualan telah diposting ke GL.
+                ✅ Sesi kasir telah ditutup dan settlement pendapatan penjualan telah diposting sah ke buku besar.
             </div>
         <?php endif; ?>
 
@@ -115,18 +127,17 @@ function checkVariance() {
     const expected = parseInt(document.getElementById('valExpected').value) || 0;
     const counted = parseInt(document.getElementById('inputCounted').value) || 0;
     const variance = counted - expected;
-    const txtVariance = document.getElementById('txtVariance');
 
+    const el = document.getElementById('txtVariance');
     if (variance === 0) {
-        txtVariance.innerText = 'Rp 0 (Seimbang)';
-        txtVariance.className = 'font-mono font-black text-sm text-emerald-700';
+        el.innerText = 'Rp 0 (Pas/Sesuai)';
+        el.className = 'font-mono font-black text-sm text-emerald-700';
     } else if (variance < 0) {
-        txtVariance.innerText = '- Rp ' + new Intl.NumberFormat('id-ID').format(Math.abs(variance)) + ' (Kurang)';
-        txtVariance.className = 'font-mono font-black text-sm text-rose-600';
+        el.innerText = '- Rp ' + new Intl.NumberFormat('id-ID').format(Math.abs(variance)) + ' (Kurang Tunai)';
+        el.className = 'font-mono font-black text-sm text-rose-600';
     } else {
-        txtVariance.innerText = '+ Rp ' + new Intl.NumberFormat('id-ID').format(variance) + ' (Lebih)';
-        txtVariance.className = 'font-mono font-black text-sm text-blue-600';
+        el.innerText = '+ Rp ' + new Intl.NumberFormat('id-ID').format(variance) + ' (Lebih Tunai)';
+        el.className = 'font-mono font-black text-sm text-blue-600';
     }
 }
-checkVariance();
 </script>

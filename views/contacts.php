@@ -5,13 +5,13 @@
             <div class="flex items-center space-x-2 text-xs text-slate-500 font-semibold mb-1">
                 <span>Sales & Procurement</span>
                 <span>/</span>
-                <span class="text-slate-800">Master Contacts</span>
+                <span class="text-slate-800">Master Data Rekanan</span>
             </div>
-            <h1 class="text-2xl font-black text-slate-900 tracking-tight">👥 Kontak, Pelanggan & Vendor (S-02)</h1>
+            <h1 class="text-2xl font-black text-slate-900 tracking-tight">👥 Direktori Kontak Rekanan Bisnis</h1>
         </div>
         <div class="flex items-center space-x-3 text-xs">
-            <span class="px-3 py-1 bg-blue-50 text-blue-700 rounded-lg font-bold border border-blue-200">
-                Rule SR-08: Credit Limit & Terms
+            <span class="px-3 py-1 bg-purple-50 text-purple-700 rounded-lg font-bold border border-purple-200">
+                Batas Kredit & Termin Pembayaran Terpantau
             </span>
         </div>
     </div>
@@ -24,20 +24,20 @@
             <div class="p-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
                 <h2 class="text-sm font-bold text-slate-800 flex items-center space-x-2">
                     <span>🏢</span>
-                    <span>Daftar Pelanggan B2B & Ritel (contacts_customers)</span>
+                    <span>Daftar Pelanggan Grosir B2B & Ritel</span>
                 </h2>
-                <span class="text-xs bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded">6 Pelanggan</span>
+                <span class="text-xs bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded">6 Pelanggan Terdaftar</span>
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">
                     <thead>
                         <tr class="bg-slate-100/70 text-slate-500 uppercase tracking-wider font-semibold border-b border-slate-200">
-                            <th class="py-2.5 px-3">ID</th>
+                            <th class="py-2.5 px-3">Kode</th>
                             <th class="py-2.5 px-3">Nama Pelanggan</th>
-                            <th class="py-2.5 px-3">Tipe</th>
+                            <th class="py-2.5 px-3">Jenis</th>
                             <th class="py-2.5 px-3">Kota</th>
-                            <th class="py-2.5 px-3 text-right">Credit Limit</th>
-                            <th class="py-2.5 px-3">Terms</th>
+                            <th class="py-2.5 px-3 text-right">Batas Kredit</th>
+                            <th class="py-2.5 px-3">Termin</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
@@ -63,19 +63,19 @@
             <div class="p-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
                 <h2 class="text-sm font-bold text-slate-800 flex items-center space-x-2">
                     <span>🏭</span>
-                    <span>Daftar Pemasok Resmi (contacts_vendors)</span>
+                    <span>Daftar Pemasok Resmi Perusahaan</span>
                 </h2>
-                <span class="text-xs bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded">4 Vendor</span>
+                <span class="text-xs bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded">4 Pemasok</span>
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">
                     <thead>
                         <tr class="bg-slate-100/70 text-slate-500 uppercase tracking-wider font-semibold border-b border-slate-200">
-                            <th class="py-2.5 px-3">ID</th>
+                            <th class="py-2.5 px-3">Kode</th>
                             <th class="py-2.5 px-3">Nama Vendor</th>
                             <th class="py-2.5 px-3">Kota</th>
-                            <th class="py-2.5 px-3">Kategori Pasokan</th>
-                            <th class="py-2.5 px-3">Terms</th>
+                            <th class="py-2.5 px-3">Kategori Produk</th>
+                            <th class="py-2.5 px-3">Termin</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">

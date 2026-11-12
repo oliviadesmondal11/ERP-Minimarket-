@@ -24,15 +24,15 @@ class DashboardModel
         ")->fetchColumn();
 
         $totalAR = (int)$this->db->query("
-            SELECT COALESCE(SUM(amount_residual), 0) 
-            FROM account_invoices 
-            WHERE invoice_type = 'customer_invoice' AND status = 'posted'
+            SELECT COALESCE(SUM(CASE WHEN invoice_type = 'customer_invoice' THEN amount_residual ELSE -amount_residual END), 0)
+            FROM account_invoices
+            WHERE invoice_type IN ('customer_invoice', 'customer_refund') AND status = 'posted'
         ")->fetchColumn();
 
         $totalAP = (int)$this->db->query("
-            SELECT COALESCE(SUM(amount_residual), 0) 
-            FROM account_invoices 
-            WHERE invoice_type = 'vendor_bill' AND status = 'posted'
+            SELECT COALESCE(SUM(CASE WHEN invoice_type = 'vendor_bill' THEN amount_residual ELSE -amount_residual END), 0)
+            FROM account_invoices
+            WHERE invoice_type IN ('vendor_bill', 'vendor_refund') AND status = 'posted'
         ")->fetchColumn();
 
         $bankBalance = (int)$this->db->query("
