@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: rantau-mart-erp
+    runtime: python
+    region: singapore
+    plan: starter
+    buildCommand: python -m py_compile app.py
+    startCommand: python app.py
+    healthCheckPath: /login
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATABASE_PATH
+        value: /var/data/rantaumart.db
+      - key: BASELINE_PATH
+        value: /var/data/baseline.db
+      - key: FORCE_PASSWORD_ROTATION
+        value: "false"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DEMO_LOGIN_ENABLED
+        value: "true"
+    disk:
+      name: rantaumart-data
+      mountPath: /var/data
+      sizeGB: 1

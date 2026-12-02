@@ -1,0 +1,41 @@
+RANTAUMART — PANDUAN PENGGUNAAN
+
+MENJALANKAN WEBSITE
+1. Ekstrak file ZIP ke folder pilihan.
+2. Buka folder ERP-Minimarket-Python.
+3. Klik dua kali run.bat.
+4. Website terbuka di browser. Jika browser tidak terbuka otomatis, buka http://127.0.0.1:8020.
+5. Hentikan website dari jendela run.bat dengan Ctrl+C.
+
+AKUN AWAL
+Sales: sales.putri
+Kepala Gudang: wh.deni
+Procurement: proc.mira
+Finance: fin.arif
+Kasir: pos.rani
+Direksi: owner.budi
+Kata sandi awal seluruh akun: password123
+
+Setiap akun membuka ruang kerja sesuai role. Untuk demo, pilih salah satu dari enam kartu akun atau ketik nama pengguna dan kata sandi apa saja.
+
+FITUR
+Penjualan pelanggan, pengiriman, pembelian, penerimaan barang, invoice dan pembayaran, kasir POS, cetak struk, retur, persediaan per lokasi, buku besar, dan riwayat aktivitas.
+
+DATA
+Transaksi disimpan di database/rantaumart.db menggunakan SQLite.
+Reset data awal tersedia pada menu Direksi.
+Aplikasi menggunakan Python standar. PHP, Flask, Composer, dan pip tidak diperlukan.
+Website berjalan lokal di komputer yang menjalankan run.bat. Akses online memerlukan hosting.
+
+DEPLOY ONLINE (RENDER)
+File render.yaml sudah disiapkan untuk membuat website dan penyimpanan SQLite permanen di region Singapore.
+1. Buat repositori GitHub baru untuk folder ERP-Minimarket-Python. Jangan gunakan repositori PHP lama sebagai folder utama deployment.
+2. Masuk ke Render, pilih New > Blueprint, lalu hubungkan repositori tersebut.
+3. Periksa konfigurasi yang dibaca dari render.yaml dan lanjutkan pembuatan layanan.
+4. Setelah website aktif, buka URL .onrender.com. Enam kartu akun dan mode kata sandi bebas aktif untuk demo kelompok.
+5. Bagikan URL kepada anggota grup. Jangan simpan data pribadi atau data perusahaan sungguhan di mode demo ini.
+Render memerlukan layanan berbayar untuk memasang disk SQLite yang bertahan setelah restart dan deployment. Jangan menghapus disk agar data tidak hilang.
+Mode login bebas sengaja disiapkan untuk demo kelompok. Untuk penggunaan perusahaan, ubah DEMO_LOGIN_ENABLED menjadi false dan FORCE_PASSWORD_ROTATION menjadi true pada pengaturan hosting.
+
+BERKAS REFERENSI
+PDF dan proyek PHP asli disertakan di folder referensi sebagai salinan tanpa perubahan. Jalankan run.bat di folder utama, bukan run.bat di folder referensi.
