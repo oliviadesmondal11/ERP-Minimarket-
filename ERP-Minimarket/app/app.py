@@ -81,10 +81,22 @@ class RuleError(Exception): pass
 
 @contextmanager
 def db():
+    database_url=os.environ.get("DATABASE_URL")
+    if database_url:
+        from postgres_store import connect as connect_postgres
+        with connect_postgres(database_url, DB) as c:
+            yield c
+        return
+    if os.environ.get("VERCEL"):
+        raise RuntimeError("DATABASE_URL database belum tersedia. Hubungkan Supabase ke project Vercel.")
     c=sqlite3.connect(DB,timeout=8); c.row_factory=sqlite3.Row
     c.execute("PRAGMA foreign_keys=ON"); c.execute("PRAGMA busy_timeout=8000")
-    try: yield c; c.commit()
-    except Exception: c.rollback(); raise
+    try:
+        yield c
+        if not read_only:c.commit()
+    except Exception:
+        if not read_only:c.rollback()
+        raise
     finally: c.close()
 
 def ensure_runtime_schema(path):
@@ -516,7 +528,12 @@ def receipt_page(order_id):
 def do_action(action,f,u):
     if action=="logout":return "logout","Anda berhasil keluar."
     if action=="reset_baseline":
-        temp=DB.with_suffix(".reset.tmp"); shutil.copy2(BASELINE,temp); os.replace(temp,DB)
+        database_url=os.environ.get("DATABASE_URL")
+        if database_url:
+            from postgres_store import reset_postgres
+            reset_postgres(database_url, BASELINE)
+        else:
+            temp=DB.with_suffix(".reset.tmp"); shutil.copy2(BASELINE,temp); os.replace(temp,DB)
         with db() as c:audit(c,u,"RESET_BASELINE","system","baseline","Progress transaksi dikembalikan ke data awal.","previous_progress=cleared")
         return "dashboard","Progress berhasil direset ke data awal."
     with db() as c:
@@ -529,7 +546,7 @@ def do_action(action,f,u):
             if secrets.compare_digest(current,new):raise RuleError("Kata sandi baru harus berbeda dari kata sandi saat ini.")
             encoded=hash_password(new); c.execute("UPDATE users SET password_hash=? WHERE id=?",(encoded,u["id"]))
             audit(c,u,"CHANGE_PASSWORD","users",u["username"],"Kata sandi akun diperbarui.")
-            if BASELINE.exists():
+            if BASELINE.exists() and not os.environ.get("DATABASE_URL"):
                 base=sqlite3.connect(BASELINE)
                 try:base.execute("UPDATE users SET password_hash=? WHERE username=?",(encoded,u["username"]));base.commit()
                 finally:base.close()

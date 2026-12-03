@@ -1,4 +1,4 @@
-"""Vercel entry point for the persistent Neon-backed ERP application."""
+"""Vercel entry point for the persistent Supabase-backed ERP application."""
 from __future__ import annotations
 
 import base64

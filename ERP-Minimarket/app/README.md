@@ -1,40 +1,31 @@
-# RantauMart ERP — Demo Vercel
+# RantauMart ERP — Supabase edition
 
-Paket ini memakai aplikasi Python ERP terbaru sebagai demo online. Tampilan dan data contoh dapat dilihat berdasarkan role. Paket ini **tidak memakai layanan database online**: file SQLite contoh disertakan bersama aplikasi dan dibuka dalam mode hanya-baca.
+This package stores shared ERP data in Supabase Postgres. The bundled SQLite files are used only as the initial fixture and owner reset baseline. The app connects through `DATABASE_URL`, disables prepared statements for Supabase's shared transaction pooler, and requires SSL.
 
-> **Batas demo:** login dapat dicoba dengan username akun contoh dan kata sandi apa pun. Perubahan transaksi, stok, pembayaran, retur, reset data, maupun aksi lain tidak disimpan. Data contoh sama untuk semua pengunjung. Jangan masukkan data sungguhan.
+## 1. Create the Supabase database
 
-## Isi paket
+1. Create a Supabase project and save its database password privately.
+2. In the Supabase project, click **Connect**.
+3. Select **Transaction pooler** and copy its connection URI. This is the recommended connection mode for Vercel serverless functions.
+4. Replace the password placeholder in the URI with the database password. URL-encode reserved characters in the password. Never commit this URI to GitHub.
 
-- `app.py` — aplikasi web dan aturan akses role.
-- `api/index.py` — penghubung aplikasi ke Python Functions Vercel serta mode demo hanya-baca.
-- `database/rantaumart.db` — fixture SQLite yang digunakan untuk menampilkan data contoh.
-- `vercel.json` — rute agar URL aplikasi diteruskan ke Python Function.
+## 2. Add Supabase to Vercel
 
-## Deploy dari GitHub ke Vercel
+1. Open the ERP project in Vercel, then go to **Settings → Environment Variables**.
+2. Edit the existing `DATABASE_URL` value that points to Neon, or remove that value and add a new variable named `DATABASE_URL`.
+3. Paste the Supabase **Transaction pooler** URI as its value and select **Production**.
+4. Save the variable. If the Neon integration is still linked and manages the same variable, disconnect that integration from the Vercel project so it cannot restore the old Neon URL. This does not require deleting your Neon database.
 
-1. Buat repository GitHub baru, misalnya `rantau-mart-vercel-demo`.
-2. Unggah **isi folder ini** ke root repository. Pastikan `vercel.json`, `app.py`, folder `api`, dan folder `database` terlihat di halaman utama repository.
-3. Masuk ke Vercel, pilih **Add New → Project**, lalu impor repository tersebut.
-4. Biarkan pengaturan build dan output menggunakan nilai default. Tidak perlu mengisi **Start Command**; Vercel menjalankan `api/index.py` sebagai Python Function.
-5. Klik **Deploy**, lalu buka URL yang diberikan Vercel.
+## 3. Replace the GitHub application files
 
-Setiap perubahan yang di-push ke branch yang terhubung akan memicu deployment baru.
+Copy the contents of this package into the repository directory used by Vercel, currently `ERP-Minimarket/app`. Include `app.py`, `postgres_store.py`, `api/`, `database/`, `requirements.txt`, `.python-version`, and `vercel.json`.
 
-## Login demo
+Commit the changes to `main`. Confirm Vercel **Root Directory** remains `ERP-Minimarket/app`, then deploy. Vercel must build again after changing `DATABASE_URL` because environment changes apply to new deployments.
 
-Gunakan username salah satu akun contoh yang tersedia di layar login. Untuk paket demo, kata sandi tidak diperiksa. Hak akses halaman tetap mengikuti role akun.
+## First use and reset
 
-## Menjalankan lokal
+On its first database request, the application creates the ERP tables in Supabase and imports `database/rantaumart.db`. Do not create or populate those ERP tables manually. Later transactions are written to Supabase and shared across visitors. The owner **Reset data** action restores the initial fixture for everyone.
 
-Perlu Python 3.10 atau lebih baru. Dari folder ini jalankan:
+## Security note
 
-```powershell
-python app.py
-```
-
-Lalu buka `http://127.0.0.1:8020`.
-
-## Catatan penting
-
-Vercel cocok untuk menampilkan demo ini, bukan menjalankan ERP dengan transaksi yang perlu bertahan atau dibagikan. Penyimpanan filesystem Function tidak bersifat persisten. Untuk POS, quotation, pembelian, retur, dan transaksi lain yang harus tetap tersimpan setelah refresh atau dipakai banyak anggota, aplikasi memerlukan database online dan backend yang mendukung penyimpanan persisten.
+The seeded quick-login behavior is retained for the group demo. Anyone who can reach the public site can sign in as a seeded role. Use only fictional/demo data, never real customer, employee, or financial records.

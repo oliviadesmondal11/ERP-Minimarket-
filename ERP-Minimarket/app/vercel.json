@@ -1,7 +1,10 @@
 {
   "functions": {
     "api/index.py": {
-      "includeFiles": "database/rantaumart.db"
+      "includeFiles": [
+        "database/rantaumart.db",
+        "database/baseline.db"
+      ]
     }
   },
   "rewrites": [
