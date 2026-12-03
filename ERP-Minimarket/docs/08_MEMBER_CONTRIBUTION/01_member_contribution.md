@@ -23,6 +23,8 @@ Anggota berkoordinasi pada integrasi antar-modul, konsistensi data, pengujian al
 - Perubahan kode disimpan pada repository kelompok menggunakan identitas kontributor masing-masing.
 - Setiap fitur yang diklaim selesai harus dapat ditunjukkan pada aplikasi. Pengujian dicatat dengan langkah, hasil aktual, status, dan bukti yang sesuai.
 
+Sudah disetujui oleh Olivia, Clarissa, dan Winston. 
+
 ## 3. Contribution Table
 
 | Anggota | Peran | Area kontribusi / modul | F built | T tested |

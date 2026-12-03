@@ -7,8 +7,7 @@ Aplikasi web ERP untuk simulasi operasional PT RantauMart Riau. Aplikasi menghub
 | Informasi | Status |
 |---|---|
 | URL aplikasi | Lokal: http://localhost:8000 |
-| URL publik | Belum tersedia |
-| Akun uji | Enam akun demo di bawah; gunakan hanya untuk demonstrasi |
+| URL publik | https://erpminimarkett-phi.vercel.app/login |
 | Uji otomatis | Script pemeriksaan tersedia; hasil T-01 sampai T-36 belum direkap pada dokumen Test Results |
 
 ## Tim
@@ -45,7 +44,7 @@ Jangan gunakan akun atau database demo untuk data perusahaan sungguhan.
 | Evidence Testing Test Results T-01 sampai T-36 | [05_RESULTS_EVIDENCE_TESTING_T01-T36](docs/05_RESULTS_EVIDENCE_TESTING_T01-T36) |
 | Defect Log | [06_DEFECT_LOG](docs/06_DEFECT_LOG/01_defect_log.md) |
 | AI Disclosure | [07_AI_DISCLOSURE](docs/07_AI_DISCLOSURE/01_AI_disclosure.md) |
-| Role Assignment Sheet, Team Agreement, Contribution Table, Git History | [01_member_contribution.pdf](docs/08_MEMBER_CONTRIBUTION/01_member_contribution.pdf)) |
+| Role Assignment Sheet, Team Agreement, Contribution Table, Git History | [01_member_contribution.pdf](docs/08_MEMBER_CONTRIBUTION/01_member_contribution.pdf) |
 
 PDF dokumen tim masih berupa draf untuk Team Agreement. Angka F built/T tested dan riwayat commit perlu dicocokkan dengan hasil kerja serta repository aktual sebelum diserahkan.
 
@@ -84,11 +83,6 @@ Setiap role memiliki izin halaman dan aksi sesuai tugasnya. Percobaan akses yang
 ## Pemeriksaan aplikasi
 
 Script pemeriksaan yang tersedia di folder aplikasi:
-
-~~~bash
-php tests/test_pages.php
-php tests/test_t_scenarios.php
-~~~
 
 Script tersebut membantu memeriksa halaman dan skenario tertentu. Jangan menyimpulkan seluruh T-01 sampai T-36 lulus hanya dari keberadaan script. Catat hasil expected, actual, pass/fail, serta bukti setelah setiap pengujian benar-benar dijalankan.
 

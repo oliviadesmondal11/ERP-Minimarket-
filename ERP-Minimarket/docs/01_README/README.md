@@ -4,12 +4,14 @@ Aplikasi web ERP simulasi untuk operasional minimarket PT RantauMart Riau. Siste
 
 ## Menjalankan aplikasi di Windows
 
+Website public: https://erpminimarkett-phi.vercel.app/login 
+
 Aplikasi berada di folder ERP-Minimarket-Python di dalam folder proyek ini.
 
 1. Pasang Python 3.11 atau 3.12 jika belum tersedia.
-2. Buka folder ERP-Minimarket-Python.
+2. Buka folder ERP-Minimarket.
 3. Klik dua kali run.bat.
-4. Jika browser tidak terbuka otomatis, buka http://127.0.0.1:8020.
+4. Jika browser tidak terbuka otomatis, buka http://localhost:8000.
 5. Untuk menghentikan aplikasi, tekan Ctrl+C pada jendela run.bat.
 
 Alternatif melalui PowerShell: masuk ke folder ERP-Minimarket-Python, lalu jalankan python app.py.
