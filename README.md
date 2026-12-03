@@ -39,14 +39,13 @@ Jangan gunakan akun atau database demo untuk data perusahaan sungguhan.
 | Item | Dokumen / status |
 |---|---|
 | README dan panduan menjalankan | File ini |
-| Diagram arsitektur dan alur pengguna | [02_DIAGRAM_ARSITEKTUR.md](docs/02_DIAGRAM_ARSITEKTUR/DIAGRAM_ARSITEKTUR) |
-| Diagram relasi data/database | [03_DIAGRAM_DATA](docs/03_DIAGRAM_DATA) |
-| Decision Log | [04_DECISION_LOG](./DECISION_LOG.md) |
-| Test Results T-01 sampai T-36 | Belum dibuat; hasil harus diisi setelah pengujian aktual |
-| Evidence Testing | Belum dibuat; lampirkan screenshot atau log untuk pengujian |
-| Defect Log | [DEFECT_LOG.md](./DEFECT_LOG.md) |
-| AI Disclosure | [AI_DISCLOSURE.md](./AI_DISCLOSURE.md) |
-| Role Assignment Sheet, Team Agreement, Contribution Table, Git History | [Dokumen tim Group 05 (PDF)](./output/pdf/Group05_24SI3_RetailMinimarket_Team_Package.pdf) |
+| Diagram arsitektur dan alur pengguna | [02_DIAGRAM_ARSITEKTUR.md](docs/02_DIAGRAM_ARSITEKTUR/) |
+| Diagram relasi data/database | [03_DIAGRAM_DATA](docs/03_DIAGRAM_DATA/01_rantaumart.db) |
+| Decision Log | [04_DECISION_LOG](docs/04_DECISION_LOG/01_decision_log.md) |
+| Evidence Testing Test Results T-01 sampai T-36 | [05_RESULTS_EVIDENCE_TESTING_T01-T36](docs/05_RESULTS_EVIDENCE_TESTING_T01-T36) |
+| Defect Log | [06_DEFECT_LOG](docs/06_DEFECT_LOG/01_defect_log.md) |
+| AI Disclosure | [07_AI_DISCLOSURE](docs/07_AI_DISCLOSURE/01_AI_disclosure.md) |
+| Role Assignment Sheet, Team Agreement, Contribution Table, Git History | [01_member_contribution.pdf](docs/08_MEMBER_CONTRIBUTION/01_member_contribution.pdf)) |
 
 PDF dokumen tim masih berupa draf untuk Team Agreement. Angka F built/T tested dan riwayat commit perlu dicocokkan dengan hasil kerja serta repository aktual sebelum diserahkan.
 
