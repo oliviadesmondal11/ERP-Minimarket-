@@ -4,6 +4,8 @@
 
 Aplikasi web ERP untuk simulasi operasional PT RantauMart Riau. Aplikasi menghubungkan CRM dan Sales, Procurement, Inventory, Penerimaan/QC, Invoicing, Accounting, POS, retur, dan audit dalam satu alur kerja. Website menggunakan PHP dan database SQLite secara default; aplikasi juga menyediakan konfigurasi untuk database terpisah.
 
+Link Youtube Video: https://youtube.com/watch?v=3YyegRTh6nM&feature=shared 
+
 | Informasi | Status |
 |---|---|
 | URL aplikasi | Lokal: http://localhost:8000 |
