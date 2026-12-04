@@ -8,6 +8,7 @@ Link Youtube Video: https://youtube.com/watch?v=3YyegRTh6nM&feature=shared
 
 | Informasi | Status |
 |---|---|
+| URL Github | https://github.com/oliviadesmondal11/ERP-Minimarket- |
 | URL aplikasi | Lokal: http://localhost:8000 |
 | URL publik | https://erpminimarkett-phi.vercel.app/login |
 | Uji otomatis | Script pemeriksaan tersedia; hasil T-01 sampai T-36 belum direkap pada dokumen Test Results |
