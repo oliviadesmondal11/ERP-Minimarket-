@@ -41,13 +41,14 @@ Jangan gunakan akun atau database demo untuk data perusahaan sungguhan.
 | Item | Dokumen / status |
 |---|---|
 | README dan panduan menjalankan | File ini |
-| Diagram arsitektur dan alur pengguna | [02_DIAGRAM_ARSITEKTUR.md](docs/02_DIAGRAM_ARSITEKTUR/) |
-| Diagram relasi data/database | [03_DIAGRAM_DATA](docs/03_DIAGRAM_DATA/01_rantaumart.db) |
-| Decision Log | [04_DECISION_LOG](docs/04_DECISION_LOG/01_decision_log.md) |
-| Evidence Testing Test Results T-01 sampai T-36 | [05_RESULTS_EVIDENCE_TESTING_T01-T36](docs/05_RESULTS_EVIDENCE_TESTING_T01-T36) |
-| Defect Log | [06_DEFECT_LOG](docs/06_DEFECT_LOG/01_defect_log.md) |
-| AI Disclosure | [07_AI_DISCLOSURE](docs/07_AI_DISCLOSURE/01_AI_disclosure.md) |
-| Role Assignment Sheet, Team Agreement, Contribution Table, Git History | [01_member_contribution.pdf](docs/08_MEMBER_CONTRIBUTION/01_member_contribution.pdf) |
+| Evidence T01-T36 | [Group05_24SI3_RetailMinimarket_Evidence_S01-S18](docs/Group05_24SI3_RetailMinimarket_Evidence_S01-S18/) |
+| Member Contribution | [Group05_RetailMinimarket_MemberContribution.md](docs/Group05_RetailMinimarket_MemberContribution.md) |
+| AI Tool Usage | [Group05_RetailMinimarket_AIToolUsage.md](docs/Group05_RetailMinimarket_AIToolUsage.md) |
+| Architecture Data Diagram | [Group05_24SI3_RetailMinimarket_ArchitectureDataDiagram.md](docs/Group05_24SI3_RetailMinimarket_ArchitectureDataDiagram.md) |
+| CommitGit | [Group05_24SI3_RetailMinimarket_CommitGit.png](docs/Group05_24SI3_RetailMinimarket_CommitGit.png) |
+| Decision Log | [Group05_24SI3_RetailMinimarket_DecisionLog.md](docs/Group05_24SI3_RetailMinimarket_DecisionLog,md) |
+| Test Results | [Group05_24SI3_RetailMinimarket_TestResults.md](docs/Group05_24SI3_RetailMinimarket_TestResults.md) |
+| Reflection | [Group05_24SI3_RetailMinimarket_Reflection.md](Group05_24SI3_RetailMinimarket_Reflection.md)|
 
 PDF dokumen tim masih berupa draf untuk Team Agreement. Angka F built/T tested dan riwayat commit perlu dicocokkan dengan hasil kerja serta repository aktual sebelum diserahkan.
 
@@ -83,17 +84,8 @@ Aplikasi menggunakan SQLite secara default pada database/rantaumart.db. Jika mem
 
 Setiap role memiliki izin halaman dan aksi sesuai tugasnya. Percobaan akses yang tidak diizinkan harus mengikuti kontrol aplikasi dan dicatat sesuai konfigurasi audit.
 
-## Pemeriksaan aplikasi
-
-Script pemeriksaan yang tersedia di folder aplikasi:
-
-Script tersebut membantu memeriksa halaman dan skenario tertentu. Jangan menyimpulkan seluruh T-01 sampai T-36 lulus hanya dari keberadaan script. Catat hasil expected, actual, pass/fail, serta bukti setelah setiap pengujian benar-benar dijalankan.
-
 ## Database dan reset fixture
 
 - Database aktif SQLite: database/rantaumart.db
 - Inisialisasi/reset fixture: setup_database.bat
 - Simpan salinan database sebelum menjalankan reset karena transaksi demo setelah fixture dibuat dapat terhapus.
-- Untuk database MySQL/PostgreSQL, lihat [Panduan Database Terpisah](./ERP-Minimarket-Python/referensi/ERP-Minimarket--main/docs/PANDUAN_DATABASE_TERPISAH.md).
-
-## Deployment
